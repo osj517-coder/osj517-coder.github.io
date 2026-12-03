@@ -404,6 +404,82 @@
       font-weight: 700;
     }
 
+    .mv-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 640px) {
+      .mv-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .mv-card {
+      background: var(--surface-2);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--border);
+    }
+    .mv-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .mv-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .mv-media iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+    .mv-play {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.24);
+      transition: background 0.15s ease;
+    }
+    .mv-media:hover .mv-play { background: rgba(0, 0, 0, 0.38); }
+    .mv-play-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.86);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      padding-left: 3px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    }
+    .mv-body {
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .mv-badge { font-size: 11.5px; font-weight: 700; color: var(--accent); }
+    .mv-title { font-size: 14.5px; font-weight: 800; line-height: 1.35; }
+    .mv-sub { font-size: 12.5px; color: var(--muted); }
+    .mv-link {
+      margin-top: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+    }
+
     .links-row { display: flex; flex-wrap: wrap; gap: 8px; }
 
     .link-pill {
@@ -533,6 +609,37 @@
       <div style="font-size:12.5px;color:var(--muted);line-height:1.6;">
         영화 분야 예술활동증명 보유 · KOBIS·KMDb·네이버 영화인 등재<br />
         외주 및 협업 문의 <strong style="color:var(--ink);">ohsujin.film@gmail.com</strong>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">🎧 외주 · 프로듀싱 (Music Video)</h2>
+      <div class="mv-grid">
+        <div class="mv-card">
+          <div class="mv-media" data-yt="HaMLXjyzObU" role="button" tabindex="0" aria-label="브로콜리너마저 너무 애쓰고 싶지 않아요 재생">
+            <img src="mv-broccoli.jpg" alt="브로콜리너마저 너무 애쓰고 싶지 않아요 뮤직비디오" />
+            <div class="mv-play"><div class="mv-play-btn">▶</div></div>
+          </div>
+          <div class="mv-body">
+            <div class="mv-badge">M/V · PD · 프로듀싱</div>
+            <div class="mv-title">브로콜리너마저 — 〈너무 애쓰고 싶지 않아요〉</div>
+            <div class="mv-sub">Official Music Video</div>
+            <a class="mv-link" href="https://youtu.be/HaMLXjyzObU">YouTube에서 보기 ↗</a>
+          </div>
+        </div>
+
+        <div class="mv-card">
+          <div class="mv-media" data-yt="YsDa227sYhQ" role="button" tabindex="0" aria-label="도마 겨울 발라드 재생">
+            <img src="mv-doma.jpg" alt="도마 겨울 발라드 뮤직비디오" />
+            <div class="mv-play"><div class="mv-play-btn">▶</div></div>
+          </div>
+          <div class="mv-body">
+            <div class="mv-badge">M/V · PD · 프로듀싱</div>
+            <div class="mv-title">도마 (DOMA) — 〈겨울 발라드〉</div>
+            <div class="mv-sub">Official Music Video (김도마 ver.)</div>
+            <a class="mv-link" href="https://youtu.be/YsDa227sYhQ">YouTube에서 보기 ↗</a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -722,6 +829,27 @@
       modalClose.addEventListener('click', closeModal);
       modal.addEventListener('click', (e) => {
         if (e.target === modal) closeModal();
+      });
+
+      const canEmbedYoutube = location.hostname.endsWith('github.io') || location.hostname === 'pickle.com';
+      document.querySelectorAll('.mv-media[data-yt]').forEach((box) => {
+        function activateVideo() {
+          const id = box.dataset.yt;
+          if (!id) return;
+          if (canEmbedYoutube) {
+            box.innerHTML = `<iframe src="https://www.youtube.com/embed/${id}?autoplay=1&rel=0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen title="YouTube video player"></iframe>`;
+          } else {
+            const link = box.parentElement.querySelector('.mv-link');
+            if (link) link.click();
+          }
+        }
+        box.addEventListener('click', activateVideo);
+        box.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            activateVideo();
+          }
+        });
       });
     })();
   </script>
