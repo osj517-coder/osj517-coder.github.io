@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>오수진 · 감독 & 영상 PD 포트폴리오</title>
+  <style>
+    :root {
+      --bg: #faf9f7;
+      --surface: #ffffff;
+      --surface-2: #f2f0ec;
+      --text: #181715;
+      --muted: #66635e;
+      --border: #e6e2da;
+      --accent: #1d4e4f;
+      --accent-soft: #e7f0ef;
+      --warm: #9a5226;
+      --warm-soft: #f9efe8;
+      --radius: 16px;
+      --shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111110;
+        --surface: #1a1917;
+        --surface-2: #242320;
+        --text: #f3f1ed;
+        --muted: #9e9a92;
+        --border: #2f2d29;
+        --accent: #5bb3b5;
+        --accent-soft: #182c2d;
+        --warm: #e49566;
+        --warm-soft: #312117;
+        --shadow: 0 4px 20px rgba(0, 0, 0, 0.32);
+      }
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      line-height: 1.6;
+      padding: 16px 16px calc(44px + env(safe-area-inset-bottom));
+    }
+
+    .container { max-width: 920px; margin: 0 auto; }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    @media (min-width: 660px) {
+      .hero {
+        grid-template-columns: 200px 1fr;
+        padding: 26px;
+        gap: 26px;
+      }
+    }
+
+    .portrait {
+      width: 100%;
+      max-width: 200px;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 16px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+
+    .hero p {
+      margin: 0 0 18px;
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 15px;
+      border-radius: 11px;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .btn-primary { background: var(--accent); color: #ffffff; }
+    .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 720px) {
+      .grid-2 { grid-template-columns: 1fr 1fr; }
+    }
+
+    .grid-2 .card { margin-bottom: 0; }
+
+    .section-title {
+      margin: 0 0 14px;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .prog-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 680px) {
+      .prog-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .prog-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .prog-img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .prog-body {
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+    }
+
+    .prog-badge {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--warm);
+    }
+
+    .prog-title { font-size: 15.5px; font-weight: 800; }
+    .prog-en { font-size: 12px; color: var(--muted); }
+    .prog-desc { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+    .prog-link {
+      margin-top: auto;
+      padding-top: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .channel-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .channel-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .writing-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface-2);
+      border-radius: 14px;
+      padding: 13px 15px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .writing-arrow {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .service-list { display: flex; flex-direction: column; gap: 10px; }
+
+    .service-item {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .service-name { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+    .service-desc { font-size: 12.5px; color: var(--muted); }
+
+    .work-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .work-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .work-card {
+      background: var(--surface-2);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .work-still {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .work-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .work-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .work-title { font-size: 15px; font-weight: 800; }
+
+    .work-year {
+      font-family: "JetBrains Mono", Pretendard, monospace;
+      font-size: 11.5px;
+      color: var(--muted);
+      background: var(--surface);
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .work-card {
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .work-card:active { transform: scale(0.985); }
+    .work-role { font-size: 12.5px; font-weight: 700; color: var(--accent); }
+    .work-desc { font-size: 12.5px; color: var(--muted); }
+    .work-more { font-size: 11.5px; font-weight: 600; color: var(--muted); margin-top: 6px; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.56);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px 12px calc(16px + env(safe-area-inset-bottom));
+    }
+    .modal-backdrop.open { display: flex; }
+    @media (min-width: 640px) {
+      .modal-backdrop { align-items: center; padding: 24px; }
+    }
+    .modal-sheet {
+      width: 100%;
+      max-width: 520px;
+      max-height: 85vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+      animation: sheetUp 0.18s ease-out;
+    }
+    @keyframes sheetUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .modal-title { font-size: 19px; font-weight: 800; line-height: 1.3; }
+    .modal-en { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+    .modal-close {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .modal-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .modal-chip {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .modal-chip.accent {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+    .modal-rows {
+      display: grid;
+      gap: 8px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      margin-bottom: 14px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .modal-row-label {
+      font-weight: 700;
+      color: var(--muted);
+      margin-right: 6px;
+    }
+    .modal-synopsis {
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+    .modal-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .links-row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .link-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 13px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="hero">
+      <img class="portrait" src="portrait.png" alt="오수진 프로필 사진" />
+      <div>
+        <div class="eyebrow">Documentary Director · Video Producer · Writer</div>
+        <h1>오수진 (Oh Sujin)</h1>
+        <p>
+          서울과 제주를 오가며 영화를 만들고 글을 씁니다.
+          기획과 섭외부터 현장 프로듀싱, 촬영, 편집, 글쓰기까지 프로젝트의 흐름을 책임지고 완성합니다.
+        </p>
+        <div class="cta-row">
+          <span class="btn btn-primary" style="user-select:all;-webkit-user-select:all;">✉️ 문의 · ohsujin.film@gmail.com</span>
+          <a class="btn btn-secondary" href="https://www.instagram.com/sujin.oh/">📷 @sujin.oh</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">🎥 진행 중인 작업 (Projects)</h2>
+      <div class="prog-grid">
+        <div class="prog-item">
+          <img class="prog-img" src="nang.jpg" style="object-position: center 48%;" alt="낭의 자리 이도주공 다큐 프로젝트" />
+          <div class="prog-body">
+            <div class="prog-badge">01 · 단편 다큐멘터리 · 2026 · 21분 24초</div>
+            <div class="prog-title">〈낭의 자리〉 <span style="font-weight:500;font-size:12.5px;color:var(--muted);">A Place for a Tree</span></div>
+            <div class="prog-desc" style="margin-bottom:8px;">곧 재건축될 제주 이도주공아파트. 사라질 식물을 기록하기 위해 다시 이곳을 찾은 나는 나무와 함께 오래 살아온 주민들을 만나며, 떠나온 이곳이 한때 내 '자리'였음을 뒤늦게 돌아보게 된다.</div>
+            <a class="prog-link" href="https://www.instagram.com/remember_2doju0/">Instagram @remember_2doju0 ↗</a>
+          </div>
+        </div>
+
+        <div class="prog-item">
+          <img class="prog-img" src="bybye.jpg" style="object-position: center 35%;" alt="내가 죽는 날 프로젝트" />
+          <div class="prog-body">
+            <div class="prog-badge">02 · 장편 다큐멘터리 · 100분 내외 · 제작 중</div>
+            <div class="prog-title">〈내가 죽는 날〉 <span style="font-weight:500;font-size:12.5px;color:var(--muted);">The Day I Was Supposed to Die</span></div>
+            <div class="prog-desc" style="margin-bottom:8px;">꿈에서 자신의 죽음이 예정된 날짜를 듣고 16년을 살아온 한 다큐멘터리 감독. 2026년 4월 10일, 친구들과 함께 살아 있는 자신의 장례식을 치른다. 죽음을 삶의 안전장치로 삼아온 시간을 되돌아보고, 정해진 기한이 사라진 이후의 삶을 기록하는 자전적 에세이 다큐멘터리.</div>
+            <a class="prog-link" href="https://www.instagram.com/bybye_260410/">Instagram @bybye_260410 ↗</a>
+          </div>
+        </div>
+
+        <div class="prog-item">
+          <img class="prog-img" src="mangmang.png" alt="망망대해 워크숍" />
+          <div class="prog-body">
+            <div class="prog-badge">03 · 워크숍 · 모임</div>
+            <div class="prog-title">망망대해</div>
+            <div class="prog-en">Mangwon Studio</div>
+            <div class="prog-desc">망원동 집에서 열리는 워크숍과 모임</div>
+            <a class="prog-link" href="https://www.instagram.com/mangmangmang_won/">Instagram @mangmangmang_won ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">📺 보고, 읽는 곳 (Channels &amp; Writing)</h2>
+      <div class="channel-grid">
+        <a class="writing-card" href="https://www.youtube.com/@bybye0410">
+          <div>
+            <div class="service-name">YouTube 〈내가 죽는 날〉</div>
+            <div class="service-desc">영상 기록 · @bybye0410</div>
+          </div>
+          <span class="writing-arrow">보기 ↗</span>
+        </a>
+
+        <a class="writing-card" href="https://blog.naver.com/soarfreeme">
+          <div>
+            <div class="service-name">네이버 블로그</div>
+            <div class="service-desc">일기와 작업 기록</div>
+          </div>
+          <span class="writing-arrow">읽기 ↗</span>
+        </a>
+
+        <a class="writing-card" href="https://brunch.co.kr/@osj517">
+          <div>
+            <div class="service-name">브런치 (Brunch)</div>
+            <div class="service-desc">에세이와 연재 글</div>
+          </div>
+          <span class="writing-arrow">읽기 ↗</span>
+        </a>
+
+        <a class="writing-card" href="https://www.millie.co.kr/v4/millieRoad/43778">
+          <div>
+            <div class="service-name">밀리로드 〈내가 죽는 날〉</div>
+            <div class="service-desc">8화 완결 에세이 · 망망대해 오씨네</div>
+          </div>
+          <span class="writing-arrow">읽기 ↗</span>
+        </a>
+
+        <a class="writing-card" href="https://tobe.aladin.co.kr/t/736768132">
+          <div>
+            <div class="service-name">알라딘 투비컨티뉴드</div>
+            <div class="service-desc">〈그만둔 이야기 공모전〉 1차 우수작</div>
+          </div>
+          <span class="writing-arrow">읽기 ↗</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">🎬 의뢰 가능 분야 &amp; 크레딧</h2>
+      <div class="links-row" style="margin-bottom:12px;">
+        <span class="link-pill">다큐멘터리 · 홍보영상</span>
+        <span class="link-pill">현장 프로듀싱 · 섭외</span>
+        <span class="link-pill">숏폼 · AI 영상 제작</span>
+        <span class="link-pill">에세이 · 미디어 교육</span>
+      </div>
+      <div style="font-size:12.5px;color:var(--muted);line-height:1.6;">
+        영화 분야 예술활동증명 보유 · KOBIS·KMDb·네이버 영화인 등재<br />
+        외주 및 협업 문의 <strong style="color:var(--ink);">ohsujin.film@gmail.com</strong>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">🎞️ 주요 작품 및 필모그래피</h2>
+      <div class="work-grid">
+        <div class="work-card" data-work="unpyunhan" role="button" tabindex="0">
+          <img class="work-still" src="unpyunhan.jpg" alt="불편한 사람 스틸컷" />
+          <div class="work-body">
+            <div class="work-top">
+              <span class="work-title">〈불편한 사람〉</span>
+              <span class="work-year">2020</span>
+            </div>
+            <div class="work-role">감독 · 각본 · 제작</div>
+            <div class="work-desc">단편영화 · 네이버 영화 등재</div>
+            <div class="work-more">작품 정보 보기 ↗</div>
+          </div>
+        </div>
+
+        <div class="work-card" data-work="wandasi" role="button" tabindex="0">
+          <img class="work-still" src="wandasi.jpg" alt="완-다시, 이곳으로 스틸컷" />
+          <div class="work-body">
+            <div class="work-top">
+              <span class="work-title">〈완-다시, 이곳으로〉</span>
+              <span class="work-year">2017</span>
+            </div>
+            <div class="work-role">감독</div>
+            <div class="work-desc">단편영화 · 혼듸제주상 수상</div>
+            <div class="work-more">작품 정보 보기 ↗</div>
+          </div>
+        </div>
+
+        <div class="work-card" data-work="queen" role="button" tabindex="0">
+          <div class="work-body">
+            <div class="work-top">
+              <span class="work-title">〈눈물의 여왕〉</span>
+              <span class="work-year">2024</span>
+            </div>
+            <div class="work-role">제작팀</div>
+            <div class="work-desc">tvN 토일 드라마 · 16부작</div>
+            <div class="work-more">작품 정보 보기 ↗</div>
+          </div>
+        </div>
+
+        <div class="work-card" data-work="jangson" role="button" tabindex="0">
+          <div class="work-body">
+            <div class="work-top">
+              <span class="work-title">〈장손〉</span>
+              <span class="work-year">2024</span>
+            </div>
+            <div class="work-role">제작팀</div>
+            <div class="work-desc">독립 장편영화 · KMDb·KOBIS 등재</div>
+            <div class="work-more">작품 정보 보기 ↗</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">🔗 공식 아카이브 &amp; 연락처</h2>
+      <div class="links-row">
+        <a class="link-pill" href="https://www.kmdb.or.kr/db/per/00221381/filmo">🎬 KMDb 필모그래피</a>
+        <a class="link-pill" href="https://search.naver.com/search.naver?query=%EC%98%A4%EC%88%98%EC%A7%84+%EC%98%81%ED%99%94%EA%B0%90%EB%8F%85">🟢 네이버 인물정보</a>
+        <a class="link-pill" href="https://www.instagram.com/sujin.oh/">📷 인스타그램</a>
+        <span class="link-pill" style="user-select:all;-webkit-user-select:all;">✉️ ohsujin.film@gmail.com</span>
+      </div>
+    </section>
+
+    <footer>
+      © Oh Sujin · Film · Writing · Documentary
+    </footer>
+  </div>
+
+  <div class="modal-backdrop" id="workModal" aria-hidden="true">
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <div>
+          <div class="modal-title" id="modalTitle"></div>
+          <div class="modal-en" id="modalEn"></div>
+        </div>
+        <button class="modal-close" type="button" id="modalClose">닫기</button>
+      </div>
+      <div class="modal-meta" id="modalMeta"></div>
+      <div class="modal-rows" id="modalRows"></div>
+      <div class="modal-synopsis" id="modalSynopsis"></div>
+      <a class="modal-link" data-link="unpyunhan" href="https://www.kmdb.or.kr/db/kor/detail/movie/K/29602" style="display:none;">🎬 KMDb 작품 정보 보기 ↗</a>
+      <a class="modal-link" data-link="wandasi" href="https://www.hondie.or.kr/2018hdc5-wan-came-again" style="display:none;">🎬 제주혼듸독립영화제 작품 페이지 ↗</a>
+      <a class="modal-link" data-link="queen" href="https://tvn.cjenm.com/ko/QueenofTears/" style="display:none;">📺 tvN 공식 페이지 보기 ↗</a>
+      <a class="modal-link" data-link="jangson" href="https://www.kmdb.or.kr/db/kor/detail/movie/K/35424" style="display:none;">🎬 KMDb 작품 정보 보기 ↗</a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const WORKS = {
+        unpyunhan: {
+          title: '〈불편한 사람〉',
+          en: 'Angerfish · 2020',
+          chips: ['단편 극영화', '드라마', '감독 · 각본 · 제작'],
+          rows: [
+            ['참여 역할', '오수진 (감독 · 각본 · 제작)'],
+            ['상영 이력', '제3회 제주혼듸독립영화제(2020) 제주신작전 상영작'],
+            ['등재 DB', 'KMDb · KOBIS · 네이버 영화']
+          ],
+          synopsis: '바닷가 어느 한적한 마을, 불편한 상황들이 연달아 일어난다.'
+        },
+        wandasi: {
+          title: '〈완-다시, 이곳으로〉',
+          en: 'Wan-came again · 2017',
+          chips: ['단편 극영화', '10분 43초', '감독'],
+          rows: [
+            ['참여 역할', '오수진 (감독)'],
+            ['수상 · 상영', '제1회 제주혼듸독립영화제(2018) 혼듸제주상 수상작'],
+            ['등재 DB', 'KMDb · KOBIS · 네이버 영화']
+          ],
+          synopsis: "오랜만에 고향 제주를 다시 찾은 '하영'. 할머니를 찾아뵈라는 엄마의 독촉에 지친 몸을 이끌고 나선 길에서 낯익은 풍경과 어린 시절의 추억을 마주하며, 비로소 어린 나와 현재의 내가 연결됨을 느끼게 된다."
+        },
+        queen: {
+          title: '〈눈물의 여왕〉',
+          en: 'Queen of Tears · 2024',
+          chips: ['tvN 토일 드라마', '16부작', '제작팀'],
+          rows: [
+            ['참여 역할', '오수진 (제작팀)'],
+            ['연출 · 극본', '장영우·김희원 연출 · 박지은 극본'],
+            ['주요 출연', '김수현, 김지원, 박성훈, 곽동연, 이주빈'],
+            ['방영 기간', '2024.03.09 ~ 2024.04.28']
+          ],
+          synopsis: "퀸즈 그룹 재벌 3세 백화점의 여왕 '홍해인'과 용두리 이장 아들 '백현우'. 3년 차 부부의 아찔한 위기와 기적처럼 다시 시작되는 사랑 이야기를 담은 로맨틱 코미디 드라마."
+        },
+        jangson: {
+          title: '〈장손〉',
+          en: 'House of the Seasons · 2024 개봉 (2023 제작)',
+          chips: ['장편 극영화', '121분 · 12세 관람가', '제작팀'],
+          rows: [
+            ['참여 역할', '오수진 (제작팀)'],
+            ['감독 · 각본', '오정민 감독'],
+            ['주요 출연', '강승호, 우상전, 손숙, 차미경, 오만석'],
+            ['영화제 · 개봉', '제49회 서울독립영화제 · 2024.09.11 개봉 (KMDb·KOBIS 등재)']
+          ],
+          synopsis: '무더운 여름, 제사에 참석하기 위해 집안의 장손 성진을 포함한 온 가족이 대구 고향집으로 모여든다. 제사가 끝나고 가업인 두부 공장을 둘러싼 다툼이 벌어지는 와중, 성진은 가업을 물려받지 않겠다고 폭탄 선언을 한다.'
+        }
+      };
+
+      const modal = document.getElementById('workModal');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalEn = document.getElementById('modalEn');
+      const modalMeta = document.getElementById('modalMeta');
+      const modalRows = document.getElementById('modalRows');
+      const modalSynopsis = document.getElementById('modalSynopsis');
+      const modalClose = document.getElementById('modalClose');
+      const modalLinks = modal.querySelectorAll('.modal-link');
+
+      function openWork(key) {
+        const w = WORKS[key];
+        if (!w) return;
+        modalTitle.textContent = w.title;
+        modalEn.textContent = w.en;
+        modalMeta.innerHTML = w.chips
+          .map((c, idx) => `<span class="modal-chip${idx === w.chips.length - 1 ? ' accent' : ''}">${c}</span>`)
+          .join('');
+        modalRows.innerHTML = w.rows
+          .map(([label, val]) => `<div><span class="modal-row-label">${label}</span><span>${val}</span></div>`)
+          .join('');
+        modalSynopsis.textContent = w.synopsis;
+        modalLinks.forEach((a) => {
+          a.style.display = a.dataset.link === key ? 'inline-flex' : 'none';
+        });
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeModal() {
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+      }
+
+      document.querySelectorAll('.work-card[data-work]').forEach((card) => {
+        card.addEventListener('click', () => openWork(card.dataset.work));
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openWork(card.dataset.work);
+          }
+        });
+      });
+
+      modalClose.addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+    })();
+  </script>
+</body>
+</html>
